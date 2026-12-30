@@ -1,0 +1,3 @@
+package in.school.jnandip;
+import android.app.Activity;import android.os.Bundle;import android.webkit.WebView;import android.webkit.WebViewClient;import android.webkit.WebSettings;
+public class MainActivity extends Activity{WebView web;public void onCreate(Bundle b){super.onCreate(b);getWindow().setStatusBarColor(0xff123047);getWindow().setNavigationBarColor(0xff123047);web=new WebView(this);web.setWebViewClient(new WebViewClient());WebSettings s=web.getSettings();s.setJavaScriptEnabled(true);s.setDomStorageEnabled(true);s.setAllowFileAccess(true);web.loadUrl("file:///android_asset/index.html");setContentView(web);}public void onBackPressed(){if(web!=null&&web.canGoBack())web.goBack();else super.onBackPressed();}}
